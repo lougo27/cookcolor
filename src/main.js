@@ -110,6 +110,23 @@ class Application {
         this.assets.tableDroite = this.tableDroite
         this.assets.toile = this.toileMesh
         this.assets.etagere = this.etagere
+
+        this.farine = this.gltf.scene.children.find((mesh) => mesh.name === "farine");
+        this.oeuf = this.gltf.scene.children.find((mesh) => mesh.name === "oeuf");
+        this.beurre = this.gltf.scene.children.find((mesh) => mesh.name === "beurre");
+        this.sucre = this.gltf.scene.children.find((mesh) => mesh.name === "sucre");
+        this.fleurOranger = this.gltf.scene.children.find((mesh) => mesh.name === "fleur_oranger");
+        this.levureChimique = this.gltf.scene.children.find((mesh) => mesh.name === "levure_chimique");
+        this.lait = this.gltf.scene.children.find((mesh) => mesh.name === "lait");
+        this.assets.lait = this.lait
+        console.log("La position du lait est :", this.assets.lait.position);
+
+        this.assets.levureChimique = this.levureChimique
+        this.assets.fleurOranger = this.fleurOranger
+        this.assets.sucre = this.sucre
+        this.assets.beurre = this.beurre
+        this.assets.farine = this.farine
+        this.assets.oeuf = this.oeuf
         // gsap.to(toileMesh.position, {x: 2, duration: 1, delay: 5})
         // console.log(toileMesh)
         this.scene.add(this.gltf.scene);

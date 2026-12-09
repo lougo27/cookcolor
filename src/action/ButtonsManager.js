@@ -2,6 +2,8 @@ import '../style.css';
 import * as THREE from "three";
 import { gsap } from "gsap";
 
+import {DraggableBottle} from "./DraggableBottle.js";
+
 
 export class ButtonsManager {
     constructor(camera, assets) {
@@ -22,11 +24,10 @@ export class ButtonsManager {
         this.setRotationEspaceTravail();
         this.setRotationEspaceSeche();
         this.setRotationToile();
-        this.setRotationEtagere();
+        this.setRotationEtagere(this.draggableBottle);
 
         this.directionalEspaceTravail.style.display = "flex";
         this.directionalEspaceSeche.style.display = "flex";
-
     }
 
     initSelector() {
@@ -105,7 +106,7 @@ export class ButtonsManager {
             this.directionalToile.style.display = "flex";
             this.directionalToile.classList.remove("left");
             this.directionalToile.classList.add("right");
-        
+
         });
     }
 
@@ -133,6 +134,9 @@ export class ButtonsManager {
             this.setRotation();
             this.hideButtons();
             this.directionalToile.style.display = "flex";
+            this.draggableBottle = new DraggableBottle(this.camera, this.assets);
+            console.log(this.camera)
+
         });
     }
 
