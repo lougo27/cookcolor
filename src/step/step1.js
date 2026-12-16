@@ -10,12 +10,17 @@ export class Step1 {
         this.step1 = document.getElementById("step1Button")
         this.zoom = new Zoom(camera);
         this.assets = assets
+        this.buttonsManager = null;
+        this.isInitializing = false;
         
         this.step1.addEventListener("click", () => {
+            if (this.buttonsManager || this.isInitializing) return;
+
+            this.isInitializing = true;
             this.zoom.setZoom();
             setTimeout(() => {
                 console.log(this.assets)
-                new ButtonsManager(camera, this.assets);
+                this.buttonsManager = new ButtonsManager(camera, this.assets);
             }, 2000);
         });
     }

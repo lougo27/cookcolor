@@ -12,7 +12,7 @@ export class ButtonsManager {
             right: { camera: { lookAtMesh: assets.tableDroite, position: { x: -0.8, y: 2.5, z: -3 }, rotation: { x: 0, y: 0, z: 0 } } },
             left: { camera: { lookAtMesh: assets.tableGauche, position: { x: -3, y: 2.5, z: -0.8 }, rotation: { x: 0, y: 0, z: 0 } } },
             center: { camera: { lookAtMesh: assets.toile, position: { x: -3, y: 2, z: -3 }, rotation: { x: 0, y: 0, z: 0 } } },
-            etagere: { camera: { lookAtMesh: assets.etagere, position: { x: -3, y: 2.5, z: -0.8 }, rotation: { x: 0, y: 0, z: 0 } } }
+            etagere: { camera: { lookAtMesh: assets.repereEtagere, position: { x: -3, y: 2.5, z: -0.8 }, rotation: { x: 0, y: 0, z: 0 } } }
         }
         this.currentState = "center"
         this.camera = camera;
@@ -25,6 +25,7 @@ export class ButtonsManager {
         this.setRotationEspaceSeche();
         this.setRotationToile();
         this.setRotationEtagere(this.draggableBottle);
+        this.setRotationTravail();
 
         this.directionalEspaceTravail.style.display = "flex";
         this.directionalEspaceSeche.style.display = "flex";
@@ -35,6 +36,7 @@ export class ButtonsManager {
         this.directionalButtonSeche = document.getElementById("directionalButtonSeche");
         this.directionalButtonToile = document.getElementById("directionalButtonToile");
         this.etagereButton = document.getElementById("etagereButton");
+        this.travailButton = document.getElementById("travailButton");
 
         this.directionalEspaceTravail = document.querySelector(".directionalEspaceTravail");
         this.directionalEspaceSeche = document.querySelector(".directionalEspaceSeche");
@@ -84,6 +86,7 @@ export class ButtonsManager {
         this.directionalButtonTravail.addEventListener("click", () => {
             // this.EspaceTravailRotation.setRotation()
             this.currentState = "right"
+            this.setDraggableBottleEnabled(false);
             // gsap.to(this.camera.position, {z: -3, x: -0.8, y: 2.5, duration: 2});
             this.setPosition();
             this.setRotation();
@@ -99,6 +102,7 @@ export class ButtonsManager {
         // new EspaceSecheRotation(this.camera, this.assets.tableGauche);
         this.directionalButtonSeche.addEventListener("click", () => {
             this.currentState = "left"
+            this.setDraggableBottleEnabled(false);
             // gsap.to(this.camera.position, {z: -0.8, x: -3, y: 2.5, duration: 2});
             this.setPosition();
             this.setRotation();
@@ -117,6 +121,7 @@ export class ButtonsManager {
             console.log("click")
 
             this.currentState = "center"
+            this.setDraggableBottleEnabled(false);
             // gsap.to(this.camera.position, {z: -3, x: -3, y: 2, duration: 2});
             this.setPosition();
             this.setRotation();
@@ -133,11 +138,32 @@ export class ButtonsManager {
             // this.setPosition();
             this.setRotation();
             this.hideButtons();
+            this.travailButton.style.display = "flex";
             this.directionalToile.style.display = "flex";
-            this.draggableBottle = new DraggableBottle(this.camera, this.assets);
+            this.setDraggableBottleEnabled(true);
             console.log(this.camera)
-
         });
+    }
+
+    setRotationTravail() {
+        this.travailButton.addEventListener("click", () => {
+            this.currentState = "right";
+            this.setDraggableBottleEnabled(false);
+            this.setPosition();
+            this.setRotation();
+            this.hideButtons();
+            this.directionalToile.style.display = "flex";
+            this.etagereButton.style.display = "flex";
+        });
+    }
+
+    setDraggableBottleEnabled(enabled) {
+        if (!this.draggableBottle && enabled) {
+            this.draggableBottle = new DraggableBottle(this.camera, this.assets);
+        }
+        if (this.draggableBottle) {
+            this.draggableBottle.setActive(enabled);
+        }
     }
 
     hideButtons() {
@@ -145,6 +171,7 @@ export class ButtonsManager {
         this.directionalEspaceSeche.style.display = "none";
         this.directionalToile.style.display = "none";
         this.etagereButton.style.display = "none";
+        this.travailButton.style.display = "none";
     }
 
 

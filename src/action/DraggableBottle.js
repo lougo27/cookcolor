@@ -10,6 +10,11 @@ export class DraggableBottle {
         this.assets = assets;
         this.camera = camera;
         console.log("Vérification des assets :", this.assets);
+        this.positionFinaleX = [-0.72, -0.94, -1.16, -1.38, -1.6,];
+        this.nextPositionIndex = 0;
+        this.positionQueue = [];
+        this.isMoving = false;
+        this.movingIngredient = null;
 
         this.bottlesMadelaine = {
             farine: { bottle: this.assets.farine, positionDepart: { x: this.assets.farine.position.x, y: this.assets.farine.position.y, z: this.assets.farine.position.z }, positionFinale: { x: -1.025, y: this.assets.lait.position.y, z: this.assets.lait.position.z }, movible: true },
@@ -17,10 +22,11 @@ export class DraggableBottle {
             beurre: { bottle: this.assets.beurre, positionDepart: { x: this.assets.beurre.position.x, y: this.assets.beurre.position.y, z: this.assets.beurre.position.z }, positionFinale: { x: -1.475, y: this.assets.lait.position.y, z: this.assets.lait.position.z }, movible: true },
             sucre: { bottle: this.assets.sucre, positionDepart: { x: this.assets.sucre.position.x, y: this.assets.sucre.position.y, z: this.assets.sucre.position.z }, positionFinale: { x: -0.5, y: this.assets.lait.position.y, z: this.assets.lait.position.z }, movible: true },
             fleurOranger: { bottle: this.assets.fleurOranger, positionDepart: { x: this.assets.fleurOranger.position.x, y: this.assets.fleurOranger.position.y, z: this.assets.fleurOranger.position.z }, positionFinale: { x: this.assets.lait.position.x, y: this.assets.lait.position.y, z: this.assets.lait.position.z }, movible: false },
-            levureChimique: { bottle: this.assets.levureChimique, positionDepart: { x: this.assets.levureChimique.position.x, y: this.assets.levureChimique.position.y, z: this.assets.levureChimique.position.z }, positionFinale: { x: -1.6, y: this.assets.lait.position.y, z: this.assets.lait.position.z - 0.3 }, movible: true },
+            levureChimique: { bottle: this.assets.levureChimique, positionDepart: { x: this.assets.levureChimique.position.x, y: this.assets.levureChimique.position.y, z: this.assets.levureChimique.position.z }, positionFinale: { x: -1.6, y: this.assets.lait.position.y, z: this.assets.lait.position.z }, movible: true },
         }
 
         this.currentIngredient = null;
+        this.isActive = false;
         this.setMove();
         // this.setDragable();
     }
@@ -42,6 +48,8 @@ export class DraggableBottle {
         const pointer = new THREE.Vector2();
 
         canvas.addEventListener('click', (event) => {
+            if (!this.isActive) return;
+
             const bounds = canvas.getBoundingClientRect();
             pointer.x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
             pointer.y = -((event.clientY - bounds.top) / bounds.height) * 2 + 1;
@@ -50,10 +58,35 @@ export class DraggableBottle {
             const intersection = raycaster.intersectObjects(bottles, true)[0];
             if (!intersection) return;
 
-            this.currentIngredient = intersection.object.userData.ingredient;
+            const ingredient = intersection.object.userData.ingredient;
+            const selectedBottle = this.bottlesMadelaine[ingredient];
+            if (!selectedBottle || selectedBottle.movible === false) return;
+
+            if (selectedBottle.positionIndex === undefined) {
+                if (this.nextPositionIndex >= this.positionFinaleX.length) {
+                    console.warn("Il n'y a plus de position finale disponible.");
+                    return;
+                }
+
+                selectedBottle.positionIndex = this.nextPositionIndex;
+                this.nextPositionIndex++;
+            }
+
+            if (this.isMoving) {
+                if (ingredient !== this.movingIngredient && !this.positionQueue.includes(ingredient)) {
+                    this.positionQueue.push(ingredient);
+                }
+                return;
+            }
+
+            this.currentIngredient = ingredient;
             console.log(this.currentIngredient);
             this.setPosition();
         });
+    }
+
+    setActive(active) {
+        this.isActive = active;
     }
 
     // setDragable() {
@@ -108,20 +141,39 @@ export class DraggableBottle {
         }
 
         const bottlePosition = selectedBottle.bottle.position;
-        // On décompose le mouvement GSAP
-        const movement = gsap.timeline();
+        const finalX = this.positionFinaleX[selectedBottle.positionIndex];
+        this.isMoving = true;
+        this.movingIngredient = this.currentIngredient;
 
-        movement.to(bottlePosition, {
-            z: bottlePosition.z - 0.4,
-            duration: 0.5,
-            ease: "power2.out",
+        const movement = gsap.timeline({
+            onComplete: () => {
+                this.isMoving = false;
+                this.movingIngredient = null;
+
+                if (this.positionQueue.length > 0) {
+                    this.currentIngredient = this.positionQueue.shift();
+                    console.log(this.currentIngredient);
+                    this.setPosition();
+                }
+            },
         });
 
         movement.to(bottlePosition, {
-            x: selectedBottle.positionFinale.x,
-            y: selectedBottle.positionFinale.y,
             z: selectedBottle.positionFinale.z,
-            duration: 1.5,
+            y: bottlePosition.y + 0.1,
+            duration: 0.8,
+            ease: "power2.inOut",
+        });
+
+        movement.to(bottlePosition, {
+            x: finalX,
+            duration: 0.8,
+            ease: "power2.inOut",
+        });
+
+        movement.to(bottlePosition, {
+            y: selectedBottle.positionFinale.y,
+            duration: 0.6,
             ease: "power2.inOut",
         });
     }

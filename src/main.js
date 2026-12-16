@@ -98,7 +98,7 @@ class Application {
         // const dracoLoader = new DRACOLoader();
         // this.dracoLoader.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.6/");
         // this.loader.setDRACOLoader( dracoLoader );
-        this.gltf = await loader.loadAsync('/glb_fichier/blenderProto2.glb');
+        this.gltf = await loader.loadAsync('/glb_fichier/blenderProto3.glb');
         // gsap.to(toileMesh.position, {x: 2, duration: 1, delay: 5})
         // console.log(toileMesh)
         console.log(this.gltf.scene.children)
@@ -110,6 +110,8 @@ class Application {
         this.assets.tableDroite = this.tableDroite
         this.assets.toile = this.toileMesh
         this.assets.etagere = this.etagere
+        this.repereEtagere = this.gltf.scene.children.find((mesh) => mesh.name === "repere_etagere");
+        this.assets.repereEtagere = this.repereEtagere
 
         this.farine = this.gltf.scene.children.find((mesh) => mesh.name === "farine");
         this.oeuf = this.gltf.scene.children.find((mesh) => mesh.name === "oeuf");
