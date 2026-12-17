@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { gsap } from "gsap";
 
 import {DraggableBottle} from "./DraggableBottle.js";
+import {SelectBottle} from "./SelectBottle.js";
 
 
 export class ButtonsManager {
@@ -21,6 +22,7 @@ export class ButtonsManager {
         this.assets = assets
 
         this.initSelector();
+        this.selectBottle = new SelectBottle(camera, assets);
         this.setRotationEspaceTravail();
         this.setRotationEspaceSeche();
         this.setRotationToile();
@@ -87,6 +89,7 @@ export class ButtonsManager {
             // this.EspaceTravailRotation.setRotation()
             this.currentState = "right"
             this.setDraggableBottleEnabled(false);
+            this.selectBottle.setActive(true);
             // gsap.to(this.camera.position, {z: -3, x: -0.8, y: 2.5, duration: 2});
             this.setPosition();
             this.setRotation();
@@ -103,6 +106,7 @@ export class ButtonsManager {
         this.directionalButtonSeche.addEventListener("click", () => {
             this.currentState = "left"
             this.setDraggableBottleEnabled(false);
+            this.selectBottle.setActive(false);
             // gsap.to(this.camera.position, {z: -0.8, x: -3, y: 2.5, duration: 2});
             this.setPosition();
             this.setRotation();
@@ -122,6 +126,7 @@ export class ButtonsManager {
 
             this.currentState = "center"
             this.setDraggableBottleEnabled(false);
+            this.selectBottle.setActive(false);
             // gsap.to(this.camera.position, {z: -3, x: -3, y: 2, duration: 2});
             this.setPosition();
             this.setRotation();
@@ -134,6 +139,7 @@ export class ButtonsManager {
     setRotationEtagere() {
         this.etagereButton.addEventListener("click", () => {
             this.currentState = "etagere"
+            this.selectBottle.setActive(false);
             console.log("click etagere")
             // this.setPosition();
             this.setRotation();
@@ -149,6 +155,7 @@ export class ButtonsManager {
         this.travailButton.addEventListener("click", () => {
             this.currentState = "right";
             this.setDraggableBottleEnabled(false);
+            this.selectBottle.setActive(true);
             this.setPosition();
             this.setRotation();
             this.hideButtons();

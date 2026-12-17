@@ -40,24 +40,22 @@ export class DraggableBottle {
         });
 
         const canvas = document.querySelector('canvas');
-        if (!canvas) {
-            throw new Error("Impossible de détecter les bouteilles : canvas introuvable.");
-        }
 
         const raycaster = new THREE.Raycaster();
         const pointer = new THREE.Vector2();
 
         canvas.addEventListener('click', (event) => {
             if (!this.isActive) return;
-
+            // récupérer les coordonnées du clic de la souris par rapport au canvas
             const bounds = canvas.getBoundingClientRect();
             pointer.x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
             pointer.y = -((event.clientY - bounds.top) / bounds.height) * 2 + 1;
-
+            // Mettre à jour le raycaster avec les coordonnées de la souris et la caméra
             raycaster.setFromCamera(pointer, this.camera);
             const intersection = raycaster.intersectObjects(bottles, true)[0];
-            if (!intersection) return;
+            if (intersection === undefined) return;
 
+            // Intersection = l'objet que le raycaster a touché. On récupère l'ingrédient associé à cet objet et on le stocke dans selectedBottle
             const ingredient = intersection.object.userData.ingredient;
             const selectedBottle = this.bottlesMadelaine[ingredient];
             if (!selectedBottle || selectedBottle.movible === false) return;
