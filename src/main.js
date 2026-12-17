@@ -42,6 +42,7 @@ class Application {
         // this.camera.lookAt(0, 1.5, 0);
 
         this.assets = [];
+        this.anim = [];
 
         //Lights
         this.sunLight.position.set(3, 5, 2);
@@ -62,7 +63,7 @@ class Application {
 
             // Appel class
             new Zoom(this.camera);
-            new Step1(this.camera, this.assets);
+            new Step1(this.camera, this.assets, this.anim);
             console.log(this.etagere)
 
             // // Controls
@@ -98,7 +99,7 @@ class Application {
         // const dracoLoader = new DRACOLoader();
         // this.dracoLoader.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.6/");
         // this.loader.setDRACOLoader( dracoLoader );
-        this.gltf = await loader.loadAsync('/glb_fichier/blenderProto3.glb');
+        this.gltf = await loader.loadAsync('/glb_fichier/blenderProto4.glb');
         // gsap.to(toileMesh.position, {x: 2, duration: 1, delay: 5})
         // console.log(toileMesh)
         console.log(this.gltf.scene.children)
@@ -109,6 +110,8 @@ class Application {
         this.reperePot = this.gltf.scene.children.find((mesh) => mesh.name === "reperePot");
         this.pot = this.reperePot.children.find((mesh) => mesh.name === "pot");
         this.assets.pot = this.pot
+        this.liquidePot = this.reperePot.children.find((mesh) => mesh.name === "liquidePot");
+        this.assets.liquidePot = this.liquidePot
         // this.assets.reperePot = this.reperePot
         this.assets.tableGauche = this.tableGauche
         this.assets.tableDroite = this.tableDroite
@@ -136,6 +139,9 @@ class Application {
         // gsap.to(toileMesh.position, {x: 2, duration: 1, delay: 5})
         // console.log(toileMesh)
         this.scene.add(this.gltf.scene);
+        console.log(this.gltf.animations)
+        this.mix = this.gltf.animations[0]; 
+        this.anim.mix = this.mix
     }
 
     createHelpers() {

@@ -3,11 +3,12 @@ import * as THREE from "three";
 import { gsap } from "gsap";
 
 import {DraggableBottle} from "./DraggableBottle.js";
+import {Mix} from "./mix.js";
 import {SelectBottle} from "./SelectBottle.js";
 
 
 export class ButtonsManager {
-    constructor(camera, assets) {
+    constructor(camera, assets, anim) {
         console.log(assets)
         this.config = {
             right: { camera: { lookAtMesh: assets.tableDroite, position: { x: -0.8, y: 2.5, z: -3 }, rotation: { x: 0, y: 0, z: 0 } } },
@@ -20,9 +21,12 @@ export class ButtonsManager {
         this.camera.previousLookAt = new THREE.Vector3(assets.toile.position.x, assets.toile.position.y, assets.toile.position.z);
         this.camera.previousPosition = new THREE.Vector3(this.config.center.camera.position.x, this.config.center.camera.position.y, this.config.center.camera.position.z);
         this.assets = assets
+        this.anim = anim
 
         this.initSelector();
-        this.selectBottle = new SelectBottle(camera, assets);
+        this.mixAnimation = new Mix(camera, assets, anim);
+        this.selectBottle = new SelectBottle(camera, assets, this.mixAnimation);
+
         this.setRotationEspaceTravail();
         this.setRotationEspaceSeche();
         this.setRotationToile();
@@ -90,6 +94,7 @@ export class ButtonsManager {
             this.currentState = "right"
             this.setDraggableBottleEnabled(false);
             this.selectBottle.setActive(true);
+            this.mixAnimation.setActive(true);
             // gsap.to(this.camera.position, {z: -3, x: -0.8, y: 2.5, duration: 2});
             this.setPosition();
             this.setRotation();
@@ -107,6 +112,7 @@ export class ButtonsManager {
             this.currentState = "left"
             this.setDraggableBottleEnabled(false);
             this.selectBottle.setActive(false);
+            this.mixAnimation.setActive(false);
             // gsap.to(this.camera.position, {z: -0.8, x: -3, y: 2.5, duration: 2});
             this.setPosition();
             this.setRotation();
@@ -127,6 +133,7 @@ export class ButtonsManager {
             this.currentState = "center"
             this.setDraggableBottleEnabled(false);
             this.selectBottle.setActive(false);
+            this.mixAnimation.setActive(false);
             // gsap.to(this.camera.position, {z: -3, x: -3, y: 2, duration: 2});
             this.setPosition();
             this.setRotation();
@@ -140,6 +147,7 @@ export class ButtonsManager {
         this.etagereButton.addEventListener("click", () => {
             this.currentState = "etagere"
             this.selectBottle.setActive(false);
+            this.mixAnimation.setActive(false);
             console.log("click etagere")
             // this.setPosition();
             this.setRotation();
@@ -159,6 +167,7 @@ export class ButtonsManager {
             this.setPosition();
             this.setRotation();
             this.hideButtons();
+            this.mixAnimation.setActive(true);
             this.directionalToile.style.display = "flex";
             this.etagereButton.style.display = "flex";
         });

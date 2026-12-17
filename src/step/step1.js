@@ -6,10 +6,11 @@ import { Zoom } from '../mouvementCam/zoom';
 import { ButtonsManager } from '../action/ButtonsManager.js';
 
 export class Step1 {
-    constructor(camera, assets) {
+    constructor(camera, assets, anim) {
         this.step1 = document.getElementById("step1Button")
         this.zoom = new Zoom(camera);
         this.assets = assets
+        this.anim = anim
         this.buttonsManager = null;
         this.isInitializing = false;
         
@@ -20,7 +21,8 @@ export class Step1 {
             this.zoom.setZoom();
             setTimeout(() => {
                 console.log(this.assets)
-                this.buttonsManager = new ButtonsManager(camera, this.assets);
+                console.log(this.anim)
+                this.buttonsManager = new ButtonsManager(camera, this.assets, this.anim);
             }, 2000);
         });
     }

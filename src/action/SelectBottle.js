@@ -1,8 +1,18 @@
 import * as THREE from "three";
+import { gsap } from "gsap";
 
 export class SelectBottle {
-    constructor(camera, assets) {
+    constructor(camera, assets, mix) {
         this.camera = camera;
+        this.mix = mix;
+        // C'est les data on ajoute pour transférer a mix
+        assets.farine.userData.ingredient = "farine";
+        assets.oeuf.userData.ingredient = "oeuf";
+        assets.beurre.userData.ingredient = "beurre";
+        assets.sucre.userData.ingredient = "sucre";
+        assets.fleurOranger.userData.ingredient = "fleurOranger";
+        assets.levureChimique.userData.ingredient = "levure";
+        assets.lait.userData.ingredient = "lait";
         this.bottles = [
             assets.farine,
             assets.oeuf,
@@ -13,7 +23,7 @@ export class SelectBottle {
             assets.lait,
         ];
         this.pot = assets.pot;
-        this.tableReference = assets.lait;
+        this.tableY = assets.lait.position.y;
         this.canvas = document.querySelector('canvas');
 
         this.raycaster = new THREE.Raycaster();
@@ -21,30 +31,32 @@ export class SelectBottle {
         this.isActive = false;
         this.selectedBottle = null;
         this.outline = null;
+        this.isMoving = false;
 
         this.canvas.addEventListener('click', (event) => {
-            if (this.isActive === false) return;
+            if (this.isActive === false || this.isMoving) return;
             
             // récupérer les coordonnées du clic de la souris par rapport au canvas
             const bounds = this.canvas.getBoundingClientRect();
             this.pointer.x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
             this.pointer.y = -((event.clientY - bounds.top) / bounds.height) * 2 + 1;
             this.raycaster.setFromCamera(this.pointer, this.camera);
-            // console.log(this.raycaster);
             const bottlesOnTable = this.bottles.filter((bottle) => this.isOnTable(bottle));
             const hit = this.raycaster.intersectObjects(bottlesOnTable, false)[0];
             const potHit = this.raycaster.intersectObject(this.pot, false)[0];
-            // if (this.potHit) {
-            //     console.log("Pot clicked");
-            // }
-            this.SetPotHit(potHit ? potHit.object : null);
-            this.setSelectBottle(hit ? hit.object : null); // met null si aucun objet n'est touché
+
+            if (hit) {
+                this.setSelectBottle(hit.object);
+            } else if (potHit && this.selectedBottle) {
+                this.setPourBottle();
+            } else if (!potHit) {
+                this.setSelectBottle(null);
+            }
         });
     }
 
     isOnTable(bottle) {
-        return Math.abs(bottle.position.y - this.tableReference.position.y) < 0.15;
-        // return bottle.position.y === this.tableReference.position.y;
+        return Math.abs(bottle.position.y - this.tableY) < 0.15;
     }
 
     setActive(active) {
@@ -89,13 +101,50 @@ export class SelectBottle {
         bottle.add(this.outline);
     }
 
-    SetPotHit(potHit) {
-        this.potHit = potHit;
-        // console.log("coucou",this.selectedBottle);
-        // console.log("coucou le pot",this.potHit);
-        // console.log(this.potHit);
-        if (this.selectedBottle && this.potHit) {
-            console.log("Pot cliqué après la bouteille :", this.selectedBottle.name);
-        }
+    setPourBottle() {
+        if (!this.selectedBottle || this.isMoving) return;
+
+        const bottle = this.selectedBottle;
+        // ingredient c'est la data de transfert pour mix.js
+        const ingredient = bottle.userData.ingredient;
+
+        this.pot.updateWorldMatrix(true, false);
+        bottle.parent.updateWorldMatrix(true, false);
+        const targetPosition = bottle.parent.worldToLocal(
+            this.pot.getWorldPosition(new THREE.Vector3()), // Convertir la position du pot en coordonnées locales de la bouteille
+        );
+        this.isMoving = true;
+
+        const movement = gsap.timeline({
+            onComplete: () => {
+                // Transférer l'ingrédient à la classe Mix
+                this.mix.addIngredient(ingredient);
+                gsap.delayedCall(1.5, () => movement.reverse());
+            },
+            onReverseComplete: () => {
+                this.isMoving = false;
+                this.setSelectBottle(null);
+            },
+        });
+
+        movement.to(bottle.position, {
+            y: targetPosition.y + 0.4,
+            duration: 0.75,
+            ease: "power2.inOut",
+        });
+
+        movement.to(bottle.position, {
+            z: targetPosition.z,
+            x: targetPosition.x - 0.3,
+            duration: 1,
+            ease: "power2.inOut",
+        });
+
+        movement.to(bottle.rotation, {
+            z: bottle.rotation.z - Math.PI / 2,
+            duration: 0.75,
+            ease: "power2.inOut",
+        }, "-=0.5");
     }
+
 }
