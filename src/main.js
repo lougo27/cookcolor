@@ -106,6 +106,10 @@ class Application {
         this.tableGauche = this.gltf.scene.children.find((mesh) => mesh.name === "table_gauche");
         this.tableDroite = this.gltf.scene.children.find((mesh) => mesh.name === "table_droite");
         this.etagere = this.gltf.scene.children.find((mesh) => mesh.name === "beurre");
+        this.reperePot = this.gltf.scene.children.find((mesh) => mesh.name === "reperePot");
+        this.pot = this.reperePot.children.find((mesh) => mesh.name === "pot");
+        this.assets.pot = this.pot
+        // this.assets.reperePot = this.reperePot
         this.assets.tableGauche = this.tableGauche
         this.assets.tableDroite = this.tableDroite
         this.assets.toile = this.toileMesh

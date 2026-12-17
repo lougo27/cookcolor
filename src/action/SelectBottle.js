@@ -12,6 +12,7 @@ export class SelectBottle {
             assets.levureChimique,
             assets.lait,
         ];
+        this.pot = assets.pot;
         this.tableReference = assets.lait;
         this.canvas = document.querySelector('canvas');
 
@@ -29,10 +30,15 @@ export class SelectBottle {
             this.pointer.x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
             this.pointer.y = -((event.clientY - bounds.top) / bounds.height) * 2 + 1;
             this.raycaster.setFromCamera(this.pointer, this.camera);
-            console.log(this.raycaster);
+            // console.log(this.raycaster);
             const bottlesOnTable = this.bottles.filter((bottle) => this.isOnTable(bottle));
             const hit = this.raycaster.intersectObjects(bottlesOnTable, false)[0];
-            this.setSelectBottle(hit ? hit.object : null);
+            const potHit = this.raycaster.intersectObject(this.pot, false)[0];
+            // if (this.potHit) {
+            //     console.log("Pot clicked");
+            // }
+            this.SetPotHit(potHit ? potHit.object : null);
+            this.setSelectBottle(hit ? hit.object : null); // met null si aucun objet n'est touché
         });
     }
 
@@ -54,6 +60,13 @@ export class SelectBottle {
         }
 
         this.selectedBottle = bottle;
+        // console.log("coucou",this.selectedBottle);
+        // if (!!this.selectedBottle) {
+        //     console.log("Selected bottle:", this.selectedBottle.name);
+        //     if (this.potHit) {
+        //         console.log("le pot est cliqué après bouteille")
+        //     }
+        // }
         this.outline = null;
         if (!bottle) return;
 
@@ -74,5 +87,15 @@ export class SelectBottle {
             }
         });
         bottle.add(this.outline);
+    }
+
+    SetPotHit(potHit) {
+        this.potHit = potHit;
+        // console.log("coucou",this.selectedBottle);
+        // console.log("coucou le pot",this.potHit);
+        // console.log(this.potHit);
+        if (this.selectedBottle && this.potHit) {
+            console.log("Pot cliqué après la bouteille :", this.selectedBottle.name);
+        }
     }
 }
