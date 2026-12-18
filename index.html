@@ -9,9 +9,23 @@
   </head>
   <body>
     <div id="app"></div>
+    <div class="loader__P">
+      <div class="loader__contain__P">
+        <img class="loader__contain__img__P" alt="image du logo et Cookcolors écrit en dessous" src="/images/logo-loader.png">
+        <div class="loader__contain__items__P">
+          
+          <div class="loader__contain__items__loadingBar__P"></div>
+            <p class="loader__contain__items__p__P">${Math.round(progressRatio * 100)}%</p>
+
+        </div>
+      </div>
+    </div>
+
+
     <div class="menuPlayContainer__P">
       <button class="menuPlayContainer__buttonPlay__P">Play</button>
     </div>
+
     <div class="modalIntro__P">
       <div class="modalIntro__contain__P">
         <div class="modalIntro__contain__item__P">

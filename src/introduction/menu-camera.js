@@ -34,6 +34,9 @@ export class Camera {
         this.debugFolder.add(this.controls.target, 'x', -10, 10, 0.1).name('Target X').listen(); // Ajout d'un contrôle pour la position X de la caméra.
         this.debugFolder.add(this.controls.target, 'y', -10, 10, 0.1).name('Target Y').listen(); // Ajout d'un contrôle pour la position Y de la caméra.
         this.debugFolder.add(this.controls.target, 'z', -10, 10, 0.1).name('Target Z').listen(); // Ajout d'un contrôle pour la position Z de la caméra. 
+        this.debugFolder.add(this.camera.position, 'x', -10, 10, 0.1).name('Camera X').listen(); // Ajout d'un contrôle pour la position X de la caméra.
+        this.debugFolder.add(this.camera.position, 'y', -10, 10, 0.1).name('Camera Y').listen(); // Ajout d'un contrôle pour la position Y de la caméra.
+        this.debugFolder.add(this.camera.position, 'z', -10, 10, 0.1).name('Camera Z').listen(); // Ajout d'un contrôle pour la position Z de la caméra.    
 
     }
 }

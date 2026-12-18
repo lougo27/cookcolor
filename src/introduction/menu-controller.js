@@ -1,6 +1,9 @@
 /*  Ceci est le contrôleur pour le menu d'introduction
 il sert à gérer les interactions avec le menu d'introduction */
 
+//importation de gsap. 
+//import gsap from "gsap";
+
 // Exportation de la classe MenuController pour être utilisée dans d'autres modules.
 export class MenuController{
 
@@ -10,7 +13,7 @@ export class MenuController{
         //Attention querySelector ne prend que le premier élément correspondant au sélecteur CSS. Si vous avez plusieurs éléments avec la même classe, il ne sélectionnera que le premier.
         this.menuButton = document.querySelector('.menuPlayContainer__buttonPlay__P');
         this.menu = document.querySelector('.modalIntro__P');
-        this.closeButton = document.querySelector('.modalIntro__contain__item__P');
+        this.ButtonDraw1 = document.querySelector('.modalIntro__contain__item__P');
 
         // Ajout d'un écouteur d'évenement sur le bouton pour ouvrir le classeur a dessin (menu d'introduction)
         this.menuButton.addEventListener('click', () => {
@@ -19,8 +22,16 @@ export class MenuController{
         });
 
         // Ajout d'un écouteur d'évenement sur le bouton pour fermer le classeur a dessin (menu d'introduction)
-        this.closeButton.addEventListener('click', () => {
+        this.ButtonDraw1.addEventListener('click', () => {
             this.menu.style.display = 'none';
+            /*Ajout de gsap pour créer une animation qui va vers le tableau quand ont clique dessus. ajouter camera et this camera pour que cela fonctionne. 
+            gsap.to(camera.camera.position, {
+                x:0.2,
+                y:1.9,
+                z:0.29,
+                duration : 2, 
+                ease : "power2.inOut"
+            })*/
         });
     }
 

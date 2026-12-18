@@ -4,6 +4,7 @@
 import './style.css';
 import * as THREE from "three";
 // Importation des différents modules de l'application pour gérer la caméra, la lumière et le chargement des modèles 3D.
+import {MenuPreLoader} from './introduction/menu-pre-loader.js';
 import { Loader } from './introduction/menu-gltf-loader.js';
 import { Light } from './introduction/menu-light.js';
 import { Camera } from './introduction/menu-camera.js';
@@ -23,7 +24,8 @@ class Application {
 
 // Constructeur de la classe Application qui initialise la scène, la caméra, la lumière et le rendu.
     constructor(parameters) {
-        const loader = new Loader(this.scene); // Création d'une instance de Loader pour charger le modèle 3D et l'ajouter à la scène plus tard
+        this.menuPreLoader = new MenuPreLoader(); // Création d'une instance de MenuPerLoader pour gérer le préchargement des ressources de l'application.
+        const loader = new Loader(this.scene, this.menuPreLoader.loadingManager); // Création d'une instance de Loader pour charger le modèle 3D et l'ajouter à la scène plus tard
         this.debugPanel = new DebugPanel();
         new Light(this.scene, this.debugPanel); // Création d'une instance de Light pour ajouter l'éclairage à la scène.
 
