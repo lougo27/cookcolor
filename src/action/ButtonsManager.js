@@ -52,8 +52,7 @@ export class ButtonsManager {
 
     setRotation() {
         const initialRotation = new THREE.Vector3(this.camera.previousLookAt.x, this.camera.previousLookAt.y, this.camera.previousLookAt.z);
-        const goalPositionRotation = this.config[this.currentState].camera.lookAtMesh.position
-        console.log(initialRotation, this.camera.rotation)
+        const goalPositionRotation = this.config[this.currentState].camera.lookAtMesh.position;
 
         gsap.to(initialRotation, {
             x: goalPositionRotation.x,

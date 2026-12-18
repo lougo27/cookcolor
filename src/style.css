@@ -151,3 +151,23 @@ body {
     font-size: 1rem;
     display: none; 
 }
+
+.taskDiv {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    top: 0;
+    right: 0;
+    /* width: 100%; */
+    background-color: var(--jaune);
+    border-radius: 10px;
+    display: flex; /* Masquer l'élément par défaut */
+    padding: 10px;
+    font-family: Arial, sans-serif;
+    margin: 10px;
+}
+
+.currentTask {
+    color: red;
+}

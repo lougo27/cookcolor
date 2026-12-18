@@ -5,6 +5,8 @@ import { gsap } from "gsap";
 import { Zoom } from '../mouvementCam/zoom';
 import { ButtonsManager } from '../action/ButtonsManager.js';
 
+import {Task} from '../data/Task.js';
+
 export class Step1 {
     constructor(camera, assets, anim) {
         this.step1 = document.getElementById("step1Button")
@@ -25,5 +27,7 @@ export class Step1 {
                 this.buttonsManager = new ButtonsManager(camera, this.assets, this.anim);
             }, 2000);
         });
+
+        new Task();
     }
 }

@@ -70,7 +70,7 @@ class Application {
             // this.controls.enablePan = false; // empèche que les gens partent dans le vide 
             // this.controls.cursorStyle ="grab";
             // this.controls.autoRotate = true;
-            // this.controls.autoRotateSpeed = 3;
+            // this.controls.autoRotateSpeed = 3;   
             // this.controls.enableDamping = true
 
             // Renderer
@@ -142,6 +142,9 @@ class Application {
         console.log(this.gltf.animations)
         this.mix = this.gltf.animations[0]; 
         this.anim.mix = this.mix
+
+        this.trash = this.gltf.scene.children.find((mesh) => mesh.name === "trash");
+        this.assets.trash = this.trash
     }
 
     createHelpers() {
