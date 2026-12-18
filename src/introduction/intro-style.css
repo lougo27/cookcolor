@@ -10,6 +10,8 @@
 }
 
 .menuPlayContainer__buttonPlay__P {
+    font-family: 'Gluten', sans-serif;
+    font-weight: 600;
     padding: 50px 100px;
     font-size: 60px;
     border: none;
@@ -19,6 +21,7 @@
     position: fixed;
     bottom: 16px;
     right: 16px;
+    background-color: #EFEADC;
 }
 
 /* ==========================================================================
@@ -74,6 +77,8 @@
 }
 
 .modalIntro__contain__item__p__P {
+    font-family: 'Gluten', sans-serif;
+    font-weight: 600;
     font-size : 2rem;
     color : white;
     text-align : center;
@@ -118,6 +123,8 @@
 
 
 .loader__contain__items__p__P{
+    font-family: 'Gluten', sans-serif;
+    font-weight: 600;
     font-size : 2rem;
     color : #EFEADC;
     padding-left: 3rem;
