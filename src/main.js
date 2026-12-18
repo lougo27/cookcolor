@@ -26,6 +26,7 @@ class Application {
     constructor(parameters) {
         this.menuPreLoader = new MenuPreLoader(); // Création d'une instance de MenuPerLoader pour gérer le préchargement des ressources de l'application.
         const loader = new Loader(this.scene, this.menuPreLoader.loadingManager); // Création d'une instance de Loader pour charger le modèle 3D et l'ajouter à la scène plus tard
+        
         this.debugPanel = new DebugPanel();
         new Light(this.scene, this.debugPanel); // Création d'une instance de Light pour ajouter l'éclairage à la scène.
 
@@ -33,6 +34,7 @@ class Application {
         this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); 
         // Définition de la taille du rendu en fonction de la taille de la fenêtre du navigateur.
         this.renderer.setSize(window.innerWidth, window.innerHeight);
+
         // Ajout du canvas HTML généré par le renderer à la page web pour afficher la scène 3D.
         document.body.appendChild(this.renderer.domElement);
 
