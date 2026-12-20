@@ -3,11 +3,12 @@ import * as THREE from "three";
 import { gsap } from "gsap";
 
 import {Task} from '../data/Task.js';
+import { Peindre } from './Peindre.js';
 
 export class Mix {
     classTask = new Task();
 
-    constructor(camera, assets, anim) {
+    constructor(camera, assets, anim, peindrePartie) {
         this.camera = camera;
         // DETECTER LE DOUBLE CLICK SUR LE POT
         this.canvas = document.querySelector('canvas');
@@ -27,6 +28,7 @@ export class Mix {
         this.mixer = new THREE.AnimationMixer(this.pot.parent);
         this.isActive = false;
         this.isUpdating = false;
+        this.peindrePartie = peindrePartie;
         this.updateMixer = (_time, deltaTime) => this.mixer.update(deltaTime / 1000);
         this.setMix();
 
@@ -103,7 +105,13 @@ export class Mix {
             if (currentTask.id === 1) {
                 this.classTask.currentTask = this.classTask.tasks.task2;
                 this.classTask.setCurrenttask();
+                new Peindre(this.camera, this.assets, this.peindrePartie);
             }
+            if (currentTask.id === 2) {
+                this.classTask.currentTask = this.classTask.tasks.task3;
+                this.classTask.setCurrenttask();
+            }
+
         }
 
         this.action = this.mixer.clipAction(this.animation[0]);
@@ -121,21 +129,4 @@ export class Mix {
         this.isActive = active;
     }
 
-    checkIsCurrentTask(ingredients) {
-        // recupérer current task de Task.js
-        const classTask = new Task();
-        const currentTask = classTask.getCurrentTask(); 
-        console.log("La tâche actuelle est :", currentTask);
-
-        if (currentTask.ingredients.every(ingredient => ingredients.includes(ingredient))) {
-            console.log("LE POT EST BON, TU AS REUSSI A MELANGER LES BONS INGREDIENTS !");
-        } else {
-            console.log("poubelle c'est degueu")
-            this.assets.liquidePot.material.color.set("#39FF14");
-        }
-        
-        if (ingredients.some(ingredient => currentTask.ingredients.includes(ingredient))) {
-            console.log("Il manque des ingrédients pour cette tâche !");
-        }
-    }
 }

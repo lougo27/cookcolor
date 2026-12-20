@@ -8,7 +8,7 @@ import { ButtonsManager } from '../action/ButtonsManager.js';
 import {Task} from '../data/Task.js';
 
 export class Step1 {
-    constructor(camera, assets, anim) {
+    constructor(camera, assets, anim, peindrePartie) {
         this.step1 = document.getElementById("step1Button")
         this.zoom = new Zoom(camera);
         this.assets = assets
@@ -24,7 +24,7 @@ export class Step1 {
             setTimeout(() => {
                 console.log(this.assets)
                 console.log(this.anim)
-                this.buttonsManager = new ButtonsManager(camera, this.assets, this.anim);
+                this.buttonsManager = new ButtonsManager(camera, this.assets, this.anim, peindrePartie);
             }, 2000);
         });
 

@@ -9,8 +9,12 @@ export class Task {
                 id: 1
             },
             "task2": {
-                "ingredients": ["lait", "sucre"],
+                "ingredients": [],
                 id: 2
+            },
+            "task3": {
+                "ingredients": ["lait", "sucre"],
+                id: 3
             },
         }
         this.currentTask = this.tasks.task1;
@@ -29,8 +33,12 @@ export class Task {
         taskDiv.appendChild(this.task1Text);
 
         this.task2Text = document.createElement("p");
-        this.task2Text.textContent = "2. Ajouter les ingrédients :" + this.tasks.task2.ingredients[0] + " et " + this.tasks.task2.ingredients[1];
+        this.task2Text.textContent = "2. Peindre la toile avec la couleur obtenue dans le pot";
         taskDiv.appendChild(this.task2Text);
+
+        this.task3Text = document.createElement("p");
+        this.task3Text.textContent = "3. Ajouter les ingrédients :" + this.tasks.task3.ingredients[0] + " et " + this.tasks.task3.ingredients[1];
+        taskDiv.appendChild(this.task3Text);
         // taskDiv.textContent = "MISSIONS DU JOUR :";
         taskDiv.id = "taskDiv";
         taskDiv.classList.add("taskDiv");

@@ -43,6 +43,7 @@ class Application {
 
         this.assets = [];
         this.anim = [];
+        this.peindrePartie = [];
 
         //Lights
         this.sunLight.position.set(3, 5, 2);
@@ -63,7 +64,7 @@ class Application {
 
             // Appel class
             new Zoom(this.camera);
-            new Step1(this.camera, this.assets, this.anim);
+            new Step1(this.camera, this.assets, this.anim, this.peindrePartie);
             console.log(this.etagere)
 
             // // Controls
@@ -145,6 +146,21 @@ class Application {
 
         this.trash = this.gltf.scene.children.find((mesh) => mesh.name === "trash");
         this.assets.trash = this.trash
+
+        this.peindre1 = this.gltf.scene.children.find((mesh) => mesh.name === "peindre1");
+        this.peindrePartie.peindre1 = this.peindre1
+        this.peindre2 = this.gltf.scene.children.find((mesh) => mesh.name === "peindre2");
+        this.peindrePartie.peindre2 = this.peindre2
+        this.peindre3 = this.gltf.scene.children.find((mesh) => mesh.name === "peindre3");
+        this.peindrePartie.peindre3 = this.peindre3
+        this.peindre4 = this.gltf.scene.children.find((mesh) => mesh.name === "peindre4");
+        this.peindrePartie.peindre4 = this.peindre4
+        this.peindre5 = this.gltf.scene.children.find((mesh) => mesh.name === "peindre5");
+        this.peindrePartie.peindre5 = this.peindre5
+        this.peindre6 = this.gltf.scene.children.find((mesh) => mesh.name === "peindre6");
+        this.peindrePartie.peindre6 = this.peindre6
+        console.log("les parties de peinture sont :", this.peindrePartie);
+        this.peindre1.material.color.set("#000000");
     }
 
     createHelpers() {

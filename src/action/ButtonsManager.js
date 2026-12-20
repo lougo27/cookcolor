@@ -8,7 +8,7 @@ import {SelectBottle} from "./SelectBottle.js";
 
 
 export class ButtonsManager {
-    constructor(camera, assets, anim) {
+    constructor(camera, assets, anim, peindrePartie) {
         console.log(assets)
         this.config = {
             right: { camera: { lookAtMesh: assets.tableDroite, position: { x: -0.8, y: 2.5, z: -3 }, rotation: { x: 0, y: 0, z: 0 } } },
@@ -24,8 +24,8 @@ export class ButtonsManager {
         this.anim = anim
 
         this.initSelector();
-        this.mixAnimation = new Mix(camera, assets, anim);
-        this.selectBottle = new SelectBottle(camera, assets, this.mixAnimation);
+        this.mixAnimation = new Mix(camera, assets, anim, peindrePartie);
+        this.selectBottle = new SelectBottle(camera, assets, this.mixAnimation, peindrePartie);
 
         this.setRotationEspaceTravail();
         this.setRotationEspaceSeche();
