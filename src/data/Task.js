@@ -10,11 +10,19 @@ export class Task {
             },
             "task2": {
                 "ingredients": [],
+                "zoneApeindre": ["peindre6", "peindre2"],
+                "zonesPeintes": [],
                 id: 2
             },
             "task3": {
                 "ingredients": ["lait", "sucre"],
                 id: 3
+            },
+            "task4": {
+                "ingredients": [],
+                "zoneApeindre": ["peindre1", "peindre3", "peindre4", "peindre5"],
+                "zonesPeintes": [],
+                id: 4
             },
         }
         this.currentTask = this.tasks.task1;
@@ -39,22 +47,24 @@ export class Task {
         this.task3Text = document.createElement("p");
         this.task3Text.textContent = "3. Ajouter les ingrédients :" + this.tasks.task3.ingredients[0] + " et " + this.tasks.task3.ingredients[1];
         taskDiv.appendChild(this.task3Text);
+
+        this.task4Text = document.createElement("p");
+        this.task4Text.textContent = "4. Peindre la toile avec la couleur obtenue dans le pot";
+        taskDiv.appendChild(this.task4Text);
+
         // taskDiv.textContent = "MISSIONS DU JOUR :";
         taskDiv.id = "taskDiv";
         taskDiv.classList.add("taskDiv");
         document.body.appendChild(taskDiv);
     }
 
-    setCurrenttask() {
-        // this.currentTask.classList.add("currentTask");
+    setCurrenttask(task = this.currentTask) {
+        this.currentTask = task;
         console.log("La tâche actuelle est :", this.currentTask);
-        if (this.currentTask.id === 1) {
-            this.task1Text.classList.add("currentTask");
-        }
-        if (this.currentTask.id === 2) {
-            this.task1Text.classList.remove("currentTask");
-            this.task2Text.classList.add("currentTask");
-        }
+        this.task1Text.classList.toggle("currentTask", this.currentTask.id === 1); // toggle pour ajouter ou supprimer la classe CSS "currentTask" en fonction de l'état de la tâche actuelle
+        this.task2Text.classList.toggle("currentTask", this.currentTask.id === 2);
+        this.task3Text.classList.toggle("currentTask", this.currentTask.id === 3);
+        this.task4Text.classList.toggle("currentTask", this.currentTask.id === 4);
     }
 
     getCurrentTask() {

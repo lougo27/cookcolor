@@ -18,13 +18,14 @@ export class ButtonsManager {
         }
         this.currentState = "center"
         this.camera = camera;
+        this.canvas = document.querySelector("canvas");
         this.camera.previousLookAt = new THREE.Vector3(assets.toile.position.x, assets.toile.position.y, assets.toile.position.z);
         this.camera.previousPosition = new THREE.Vector3(this.config.center.camera.position.x, this.config.center.camera.position.y, this.config.center.camera.position.z);
         this.assets = assets
         this.anim = anim
 
         this.initSelector();
-        this.mixAnimation = new Mix(camera, assets, anim, peindrePartie);
+        this.mixAnimation = new Mix(camera, assets, anim, peindrePartie, () => this.currentState === "center");
         this.selectBottle = new SelectBottle(camera, assets, this.mixAnimation, peindrePartie);
 
         this.setRotationEspaceTravail();
@@ -51,6 +52,7 @@ export class ButtonsManager {
     }
 
     setRotation() {
+        this.canvas.style.cursor = "auto";
         const initialRotation = new THREE.Vector3(this.camera.previousLookAt.x, this.camera.previousLookAt.y, this.camera.previousLookAt.z);
         const goalPositionRotation = this.config[this.currentState].camera.lookAtMesh.position;
 
