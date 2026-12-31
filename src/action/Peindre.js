@@ -98,7 +98,7 @@ export class Peindre {
         } else if (this.tache.id === 3) {
             this.classTask.setCurrenttask(this.classTask.tasks.task1);
         } else if (this.tache.id === 4) {
-            this.classTask.setCurrenttask(this.classTask.tasks.task1);
+            this.classTask.setCurrenttask(this.classTask.tasks.task5);
         }
         // this.classTask.setCurrenttask(this.classTask.tasks.task3);
     }

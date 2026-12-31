@@ -159,7 +159,7 @@ body {
     align-items: center;
     top: 0;
     right: 0;
-    /* width: 100%; */
+    width: 11%;
     background-color: var(--jaune);
     border-radius: 10px;
     display: flex; /* Masquer l'élément par défaut */
@@ -170,4 +170,21 @@ body {
 
 .currentTask {
     color: red;
+}
+
+.secheControl {
+    position: absolute;
+    z-index: 1001;
+    display: none;
+    align-items: center;
+    gap: 5px;
+    padding: 6px;
+    background: var(--blanc);
+    border: 2px solid var(--jaune);
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+}
+
+.secheControl input {
+    width: 75px;
 }

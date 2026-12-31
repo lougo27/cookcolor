@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import {DraggableBottle} from "./DraggableBottle.js";
 import {Mix} from "./mix.js";
 import {SelectBottle} from "./SelectBottle.js";
+import {Seche} from "./seche.js";
 
 
 export class ButtonsManager {
@@ -27,6 +28,7 @@ export class ButtonsManager {
         this.initSelector();
         this.mixAnimation = new Mix(camera, assets, anim, peindrePartie, () => this.currentState === "center");
         this.selectBottle = new SelectBottle(camera, assets, this.mixAnimation, peindrePartie);
+        this.seche = new Seche(camera, assets, this.mixAnimation.classTask, () => this.currentState === "left");
 
         this.setRotationEspaceTravail();
         this.setRotationEspaceSeche();

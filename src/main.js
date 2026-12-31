@@ -83,6 +83,7 @@ class Application {
             // loop
             this.renderer.setAnimationLoop((time) => {
                 this.renderer.render(this.scene, this.camera);
+                if (this.assets.seche) this.assets.seche.update();
             });
 
             // Resize
@@ -147,6 +148,11 @@ class Application {
         this.trash = this.gltf.scene.children.find((mesh) => mesh.name === "trash");
         this.assets.trash = this.trash
 
+        this.termometre = this.gltf.scene.getObjectByName("termometre");
+        this.assets.termometre = this.termometre
+        this.minuteur = this.gltf.scene.getObjectByName("minuteur");
+        this.assets.minuteur = this.minuteur
+
         this.peindre1 = this.gltf.scene.children.find((mesh) => mesh.name === "peindre1");
         this.peindrePartie.peindre1 = this.peindre1
         this.peindre2 = this.gltf.scene.children.find((mesh) => mesh.name === "peindre2");
@@ -160,7 +166,7 @@ class Application {
         this.peindre6 = this.gltf.scene.children.find((mesh) => mesh.name === "peindre6");
         this.peindrePartie.peindre6 = this.peindre6
         console.log("les parties de peinture sont :", this.peindrePartie);
-        this.peindre1.material.color.set("#000000");
+        // this.peindre1.material.color.set("#000000");
     }
 
     createHelpers() {

@@ -24,6 +24,11 @@ export class Task {
                 "zonesPeintes": [],
                 id: 4
             },
+            "task5": {
+                id: 5,
+                time : 60,
+                temperature : 180,
+            }
         }
         this.currentTask = this.tasks.task1;
         this.lookTask();
@@ -52,6 +57,12 @@ export class Task {
         this.task4Text.textContent = "4. Peindre la toile avec la couleur obtenue dans le pot";
         taskDiv.appendChild(this.task4Text);
 
+        this.task5Text = document.createElement("p");
+        const hours = Math.floor(this.tasks.task5.time / 3600);
+        const minutes = Math.floor(this.tasks.task5.time % 3600 / 60);
+        this.task5Text.textContent = "5. Cuire le gâteau au four à " + this.tasks.task5.temperature + "°C pendant " + hours + " h " + minutes + " min";
+        taskDiv.appendChild(this.task5Text);
+
         // taskDiv.textContent = "MISSIONS DU JOUR :";
         taskDiv.id = "taskDiv";
         taskDiv.classList.add("taskDiv");
@@ -65,6 +76,7 @@ export class Task {
         this.task2Text.classList.toggle("currentTask", this.currentTask.id === 2);
         this.task3Text.classList.toggle("currentTask", this.currentTask.id === 3);
         this.task4Text.classList.toggle("currentTask", this.currentTask.id === 4);
+        this.task5Text.classList.toggle("currentTask", this.currentTask.id === 5);
     }
 
     getCurrentTask() {
