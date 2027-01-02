@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { gsap } from "gsap";
 
 export class Seche {
     constructor(camera, assets, classTask, isInSeche) {
@@ -6,22 +7,22 @@ export class Seche {
         this.assets = assets;
         this.canvas = document.querySelector("canvas");
         this.isInSeche = isInSeche;
+        this.task = classTask.tasks.task5;
         this.assets.seche = this;
 
-        const time = classTask.tasks.task5.time;
-        const hours = String(Math.floor(time / 3600)).padStart(2, "0");
-        const minutes = String(Math.floor(time % 3600 / 60)).padStart(2, "0");
-
         this.controls = [
-            this.createControl("Temps", "time", hours + ":" + minutes, assets.minuteur),
-            this.createControl("Température", "number", classTask.tasks.task5.temperature, assets.termometre, " °C"),
+            this.createControl("time", "00:00", assets.minuteur),
+            this.createControl("number", 0, assets.termometre, " °C"),
         ];
+        this.finished = false;
+        this.controls.forEach(({ control }) => {
+            control.querySelector("input").addEventListener("input", () => this.verifier());
+        });
     }
 
-    createControl(label, type, value, object, suffix = "") {
+    createControl(type, value, object, suffix = "") {
         const control = document.createElement("label");
         control.className = "secheControl";
-        control.append(label + " ");
 
         const input = document.createElement("input");
         input.type = type;
@@ -49,5 +50,22 @@ export class Seche {
             control.style.left = (canvas.left + (position.x + 1) * canvas.width / 2) + "px";
             control.style.top = (canvas.top + (1 - position.y) * canvas.height / 2) + "px";
         }
+    }
+
+    verifier() {
+        if (this.finished) return;
+
+        const time = this.controls[0].control.querySelector("input").value.split(":").map(Number);
+        const minutes = time[0] * 60 + time[1];
+        const temperature = Number(this.controls[1].control.querySelector("input").value);
+
+        if (minutes !== this.task.time || temperature !== this.task.temperature) return;
+
+        this.finished = true;
+        const fin = document.createElement("div");
+        fin.className = "endScreen";
+        fin.textContent = "Fin";
+        document.body.appendChild(fin);
+        gsap.fromTo(fin, { opacity: 0 }, { opacity: 1, duration: 1, ease: "power1.out" });
     }
 }

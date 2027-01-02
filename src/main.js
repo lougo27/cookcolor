@@ -35,7 +35,24 @@ class Application {
 
     constructor(parameters) {
         // Scene
-        this.scene.background = new THREE.Color("#efeadc");
+        const background = document.createElement("canvas");
+        background.width = 512;
+        background.height = 256;
+        const context = background.getContext("2d");
+        const gradient = context.createLinearGradient(0, 0, 0, background.height);
+        gradient.addColorStop(0, "#efeadc");
+        gradient.addColorStop(1, "#c8bea9");
+        context.fillStyle = gradient;
+        context.fillRect(0, 0, background.width, background.height);
+        for (const [x, y, radius] of [[80, 90, 110], [240, 180, 130], [410, 75, 120]]) {
+            const cloud = context.createRadialGradient(x, y, 0, x, y, radius);
+            cloud.addColorStop(0, "rgba(255, 255, 255, 0.25)");
+            cloud.addColorStop(1, "rgba(255, 255, 255, 0)");
+            context.fillStyle = cloud;
+            context.fillRect(0, 0, background.width, background.height);
+        }
+        this.scene.background = new THREE.CanvasTexture(background);
+        this.scene.fog = new THREE.Fog("#efeadc", 20, 35);
         // Camera
         this.camera.position.set(-10, 3, -10);
         // this.camera.rotation.x = Math.PI;

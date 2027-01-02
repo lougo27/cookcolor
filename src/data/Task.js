@@ -58,8 +58,8 @@ export class Task {
         taskDiv.appendChild(this.task4Text);
 
         this.task5Text = document.createElement("p");
-        const hours = Math.floor(this.tasks.task5.time / 3600);
-        const minutes = Math.floor(this.tasks.task5.time % 3600 / 60);
+        const hours = Math.floor(this.tasks.task5.time / 60);
+        const minutes = this.tasks.task5.time % 60;
         this.task5Text.textContent = "5. Cuire le gâteau au four à " + this.tasks.task5.temperature + "°C pendant " + hours + " h " + minutes + " min";
         taskDiv.appendChild(this.task5Text);
 

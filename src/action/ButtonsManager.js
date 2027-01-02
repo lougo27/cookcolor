@@ -28,7 +28,9 @@ export class ButtonsManager {
         this.initSelector();
         this.mixAnimation = new Mix(camera, assets, anim, peindrePartie, () => this.currentState === "center");
         this.selectBottle = new SelectBottle(camera, assets, this.mixAnimation, peindrePartie);
-        this.seche = new Seche(camera, assets, this.mixAnimation.classTask, () => this.currentState === "left");
+        this.seche = new Seche(camera, assets, this.mixAnimation.classTask, () =>
+            this.currentState === "left" && this.mixAnimation.classTask.getCurrentTask().id === 5
+        );
 
         this.setRotationEspaceTravail();
         this.setRotationEspaceSeche();
